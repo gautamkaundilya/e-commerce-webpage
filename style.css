@@ -1,0 +1,475 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f4f4;
+  color: #333;
+}
+
+/* Header */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: #222;
+  color: white;
+  z-index: 10000; /* always on top */
+}
+
+header h1 {
+  font-size: 20px;
+}
+
+header nav {
+  display: flex;
+  gap: 20px;
+}
+
+/* Navbar Links */
+.nav-link {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Page content adjust because header is fixed */
+body {
+  background: #f4f4f4;
+  color: #333;
+  padding-top: 70px; /* so products don’t go under header */
+}
+
+/* ✅ Mobile view */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 20px;
+  }
+
+  header h1 {
+    margin-bottom: 10px;
+  }
+
+  header nav {
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .nav-link {
+    font-size: 14px;
+  }
+}
+
+
+/* Products */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.product {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.product img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.product h2 {
+  margin: 10px 0;
+}
+
+.product button {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: none;
+  background: #28a745;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.product button:hover {
+  background: #218838;
+}
+
+/* Overlay background */
+/* Overlay background */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: flex-end;
+  z-index: 11000;   /* 👈 header ke z-index se bada */
+}
+
+
+/* Sidebar container */
+.cart-container {
+  background: #fff;
+  width: 400px;
+  height: 100%;
+  padding: 20px;
+  box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Slide animation */
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.cart-container h2 {
+  margin-bottom: 15px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #333;
+  font-weight: bold;
+  z-index: 10001;   /* 👈 isse overlay ke sab content ke upar rahega */
+}
+
+.close:hover {
+  color: red;
+}
+
+
+.cart-container ul {
+  flex: 1;
+  list-style: none;
+  overflow-y: auto;
+  margin: 10px 0;
+  padding-right: 5px;
+}
+
+.cart-container li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fafafa;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.cart-container li button {
+  margin-left: 5px;
+  padding: 3px 7px;
+  border: none;
+  border-radius: 4px;
+  background: #ddd;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.cart-container li button:hover {
+  background: #bbb;
+}
+
+/* Delivery Address Section in Cart */
+.delivery-address {
+  margin-top: 15px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #f9f9f9;
+}
+
+.delivery-address h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.delivery-address select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.delivery-address button {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.delivery-address button:first-of-type {
+  background: #28a745;
+  color: white;
+}
+
+.delivery-address button:first-of-type:hover {
+  background: #218838;
+}
+
+.delivery-address button:last-of-type {
+  background: #007bff;
+  color: white;
+}
+
+.delivery-address button:last-of-type:hover {
+  background: #0056b3;
+}
+
+
+/* Coupon Input */
+#coupon {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Coupon Apply Button */
+#apply-coupon-btn {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0 10px 0;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  background: #17a2b8;   /* teal color */
+  color: white;
+  transition: background 0.3s ease, transform 0.1s ease;
+}
+
+#apply-coupon-btn:hover {
+  background: #138496;   /* darker teal */
+  transform: scale(1.02);
+}
+
+#apply-coupon-btn:active {
+  transform: scale(0.98);
+}
+
+
+.cart-footer {
+  margin-top: 10px;
+  border-top: 2px solid #eee;
+  padding-top: 15px;
+}
+
+#discount-text {
+  color: green;
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+.pay-btn {
+  background: #ff6600;
+  color: white;
+  border: none;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.pay-btn:hover {
+  background: #e65c00;
+}
+
+/* Login & Signup */
+#login-section input,
+#signup-section input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+#login-section button,
+#signup-section button {
+  width: 100%;
+  padding: 10px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s;
+}
+
+#login-section button:hover,
+#signup-section button:hover {
+  background: #0056b3;
+}
+
+#login-section p,
+#signup-section p {
+  text-align: center;
+  font-size: 14px;
+}
+
+#login-section span,
+#signup-section span {
+  color: #007bff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Orders */
+#order-list {
+  list-style: none;
+  padding: 0;
+}
+#order-list li {
+  background: #f5f5f5;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+/* Messages */
+.message {
+  margin-top: 10px;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  display: none;
+}
+.message.success {
+  background: #d4edda;
+  color: #155724;
+}
+.message.error {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+#address-form input,
+#address-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+#address-form button {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#address-form button:first-of-type {
+  background: #28a745;
+  color: white;
+}
+
+#address-form button:first-of-type:hover {
+  background: #218838;
+}
+
+#address-form button:last-of-type {
+  background: #007bff;
+  color: white;
+}
+
+#address-form button:last-of-type:hover {
+  background: #0056b3;
+}
+
+#saved-addresses {
+  padding: 12px;
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+#saved-addresses h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+#saved-addresses button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: #007bff;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#saved-addresses button:hover {
+  background: #0056b3;
+}
+
+#address-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+#address-list li {
+  background: #fff;
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 6px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+}
+
+
